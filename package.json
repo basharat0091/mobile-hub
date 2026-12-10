@@ -2,12 +2,12 @@
   "name": "mobile-hub",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
+     "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
-    "lint": "eslint",
-    "postinstall": "prisma skills sync || exit 0"
+    "lint": "next lint"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

@@ -3,22 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import BrandVisuals from "@/Components/BrandVisuals";
 import Brandlogo from "@/Components/Brandlogo";
-import { ArrowRight, ShoppingBag, ShieldCheck, Truck, Clock } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   let popularProducts = [];
 
-  // Database call ko crash-proof banaya gaya hai
   try {
     popularProducts = await prisma.product.findMany({
       take: 8,
       orderBy: { createdAt: "desc" },
     });
   } catch (error) {
-    console.error("Neon DB waking up or connection timeout:", error);
-    popularProducts = []; // Agar DB wake ho raha ho to page crash nahi hoga
+    console.error("Neon DB connection notice:", error);
+    popularProducts = [];
   }
 
   return (

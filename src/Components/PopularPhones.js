@@ -2,14 +2,11 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { phones } from "@/data/phones";
 
-export default function PopularPhones({ phones = [] }) {
+export default function PopularPhones() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemsPerPage = 6;
-
-  if (!phones || phones.length === 0) {
-    return null;
-  }
 
   const nextSlide = () => {
     setCurrentIndex((prev) =>
@@ -49,19 +46,18 @@ export default function PopularPhones({ phones = [] }) {
           </div>
         </div>
 
-        {/* Slider Area */}
-        <div className="relative px-2 sm:px-10">
-          {phones.length > itemsPerPage && (
-            <button
-              onClick={prevSlide}
-              className="absolute -left-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#172033] bg-[#0b0f19]/90 text-xl text-gray-300 shadow-lg backdrop-blur transition hover:border-blue-500 hover:text-white sm:left-0"
-              aria-label="Previous Slide"
-            >
-              ‹
-            </button>
-          )}
+        {/* Main Content Area with Left & Right Arrows */}
+        <div className="relative px-2 sm:px-10 ">
+          {/* Left Arrow */}
+          <button
+            onClick={prevSlide}
+            className="absolute -left-2 sm:left-0 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#172033] bg-[#0b0f19]/90 text-xl text-gray-300 shadow-lg backdrop-blur transition hover:border-blue-500 hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.6)]"
+            aria-label="Previous Slide "
+          >
+            ‹
+          </button>
 
-          {/* Cards Grid */}
+          {/* Cards Grid with key={currentIndex} for smooth mounting/transition */}
           <div
             key={currentIndex}
             className="grid grid-cols-1 gap-5 animate-[fadeIn_0.4s_ease-in-out] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
@@ -72,34 +68,26 @@ export default function PopularPhones({ phones = [] }) {
                 className="group relative flex flex-col justify-between rounded-2xl border border-[#172033] bg-[#0b0f19] p-3.5 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/80 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)]"
               >
                 <div>
-                  <div className="my-2 flex h-32 items-center justify-center p-2">
+                  <div className="my-2 flex h-32 items-center justify-center">
                     <img
-                      src={phone.image || "/phone.png"}
+                      src={phone.image}
                       alt={phone.name}
-                      onError={(e) => {
-                        // Agar koi image load na ho paye to fallback image lag jaye
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/phone.png";
-                      }}
                       className="max-h-full max-w-full object-contain drop-shadow-[0_0_20px_rgba(59,130,246,0.3)] transition duration-300 group-hover:scale-105"
                     />
                   </div>
 
-                  <h3
-                    className="mt-2 truncate text-sm font-semibold text-white"
-                    title={phone.name}
-                  >
+                  <h3 className="mt-2 truncate text-sm font-semibold text-white">
                     {phone.name}
                   </h3>
                   <p className="text-[11px] text-gray-400">{phone.brand}</p>
 
                   <p className="mt-2 text-base font-bold text-white drop-shadow-sm">
-                    Rs. {(phone.price || 0).toLocaleString()}
+                    Rs. {phone.price.toLocaleString()}
                   </p>
 
                   <div className="mt-2 flex items-center justify-between border-t border-[#172033] pt-2 text-[10px] text-gray-400">
-                    <span>⚡ {phone.ram || "Standard"}</span>
-                    <span>💾 {phone.storage || "Standard"}</span>
+                    <span>⚡ {phone.ram} RAM</span>
+                    <span>💾 {phone.storage}</span>
                   </div>
                 </div>
 
@@ -113,18 +101,18 @@ export default function PopularPhones({ phones = [] }) {
             ))}
           </div>
 
-          {phones.length > itemsPerPage && (
-            <button
-              onClick={nextSlide}
-              className="absolute -right-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#172033] bg-[#0b0f19]/90 text-xl text-gray-300 shadow-lg backdrop-blur transition hover:border-blue-500 hover:text-white sm:right-0"
-              aria-label="Next Slide"
-            >
-              ›
-            </button>
-          )}
+          {/* Right Arrow */}
+          <button
+            onClick={nextSlide}
+            className="absolute -right-2 sm:right-0 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#172033] bg-[#0b0f19]/90 text-xl text-gray-300 shadow-lg backdrop-blur transition hover:border-blue-500 hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.6)]"
+            aria-label="Next Slide "
+          >
+            ›
+          </button>
         </div>
       </div>
 
+      {/* Tailwind Custom Fade Animation Support */}
       <style jsx global>{`
         @keyframes fadeIn {
           from {

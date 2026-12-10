@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("CUSTOMER") 
+  phone     String?
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  name        String
+  brand       String
+  description String?
+  images      String[]  
+  createdAt   DateTime  @default(now())
+  variants    Variant[] 
+
+  // NEW SPECIFICATIONS ADDED HERE
+  processor   String?   // e.g. Snapdragon 8 Gen 2
+  display     String?   // e.g. 6.1 inch AMOLED, 120Hz
+  mainCamera  String?   // e.g. 50MP + 12MP
+  frontCamera String?   // e.g. 12MP
+  battery     String?   // e.g. 5000 mAh
+  os          String?   // e.g. Android 14
+  weight      String?   // e.g. 180g
+}
+
+model Variant {
+  id        String  @id @default(cuid())
+  productId String
+  ram       String  
+  storage   String  
+  color     String  
+  price     Float
+  stock     Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  userId        String
+  totalAmount   Float
+  status        String      @default("PENDING") 
+  paymentMethod String      @default("COD")     
+  address       String      
+  phone         String
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id])
+  orderItems    OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  variantId String
+  quantity  Int
+  price     Float   
+  order     Order   @relation(fields: [orderId], references: [id])
+  variant   Variant @relation(fields: [variantId], references: [id])
+}
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}

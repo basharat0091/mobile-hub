@@ -1,64 +1,103 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React from "react";
+import Link from "next/link";
 
 const brands = [
-  { name: 'iPhone',  color: 'from-slate-500 to-slate-800',   img: 'iphone.png' },
-  { name: 'Samsung', color: 'from-blue-500 to-indigo-900',   img: 'phone.png' },
-  { name: 'Xiaomi',  color: 'from-gray-500 to-gray-800',    img: 'phone2.png' },
-  { name: 'OnePlus', color: 'from-emerald-500 to-teal-900',  img: 'phone.jpg' },
-  { name: 'Vivo',    color: 'from-violet-400 to-blue-700',   img: null },
-  { name: 'Oppo',    color: 'from-purple-300 to-purple-600', img: null },
+  { 
+    name: "Apple", 
+    slug: "apple", 
+    img: "/iphone.png" 
+  },
+  { 
+    name: "Samsung", 
+    slug: "samsung", 
+    img: "/phone.png" 
+  },
+  { 
+    name: "Xiaomi", 
+    slug: "xiaomi", 
+    img: "/phone2.png" 
+  },
+  { 
+    name: "OnePlus", 
+    slug: "oneplus", 
+    img: "/phone.jpg" 
+  },
+  { 
+    name: "Vivo", 
+    slug: "vivo", 
+    img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&auto=format&fit=crop&q=80" 
+  },
+  { 
+    name: "Oppo", 
+    slug: "oppo", 
+    img: "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&auto=format&fit=crop&q=80" 
+  },
 ];
 
 export default function Brandcard() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  // Auto-slide effect (Har 3 seconds ke baad cards agle index par shift honge)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % brands.length);
-    }, 3000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <section className="overflow-hidden border-t border-[#172033] bg-[#050914] px-4 py-8 lg:px-6 relative">
-      
-      {/* Background Soft Glow / Shining Effects */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative overflow-hidden border-t border-[#172033] bg-[#050914] py-8">
+      {/* Background Soft Glow Effects */}
+      <div className="pointer-events-none absolute left-1/4 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-blue-600/10 blur-3xl" />
+      <div className="pointer-events-none absolute right-1/4 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-purple-600/10 blur-3xl" />
 
-      <div 
-        className="flex transition-transform duration-700 ease-in-out gap-4 relative z-10"
-        style={{ transform: `translateX(-${currentIndex * (100 / 3)}%)` }}
-      >
-        {brands.concat(brands).map((brand, index) => (
+      {/* Left & Right Side Fade Gradient */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-[#050914] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-[#050914] to-transparent" />
+
+      {/* Infinite Marquee Track */}
+      <div className="marquee-track relative z-10 flex w-max gap-4 cursor-pointer">
+        {[...brands, ...brands].map((brand, index) => (
           <div
             key={index}
-            className="min-w-[calc(50%-8px)] sm:min-w-[calc(33.333%-11px)] lg:min-w-[calc(16.666%-14px)] flex items-center justify-between rounded-2xl border border-[#172033] bg-[#0b0f19] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/80 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] shadow-2xl shrink-0 group"
+            className="group flex w-[220px] shrink-0 items-center justify-between rounded-2xl border border-[#172033] bg-[#0b0f19] p-4 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/80 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] sm:w-[240px]"
           >
             <div>
               <h4 className="mb-1 text-sm font-semibold text-white group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">
                 {brand.name}
               </h4>
-              <a href="#" className="text-xs text-gray-400 hover:text-blue-400 transition">
+              <Link
+                href={`/brands/${brand.slug}`}
+                className="text-xs text-gray-400 transition hover:text-blue-400 font-medium"
+              >
                 Explore →
-              </a>
+              </Link>
             </div>
 
-            {brand.img ? (
-              <img 
-                src={brand.img} 
-                alt={brand.name} 
-                className="h-20 object-contain drop-shadow-[0_0_15px_rgba(59,130,246,0.2)] group-hover:scale-105 transition duration-300" 
+            <div className="flex h-20 w-20 items-center justify-center p-1">
+              <img
+                src={brand.img}
+                alt={brand.name}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/phone.png";
+                }}
+                className="max-h-full max-w-full object-contain drop-shadow-[0_0_15px_rgba(59,130,246,0.2)] transition duration-300 group-hover:scale-105"
               />
-            ) : (
-              <div className={`h-16 w-10 rounded-lg border border-white/20 bg-gradient-to-br ${brand.color} shadow-[0_0_12px_rgba(59,130,246,0.3)] group-hover:scale-105 transition duration-300`} />
-            )}
+            </div>
           </div>
         ))}
       </div>
+
+      {/* Seamless Loop & Hover Pause CSS */}
+      <style jsx global>{`
+        @keyframes marqueeScroll {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        .marquee-track {
+          animation: marqueeScroll 25s linear infinite;
+        }
+        /* Cursor/Mouse aane par loop ruk jayega */
+        .marquee-track:hover {
+          animation-play-state: paused !important;
+        }
+      `}</style>
     </section>
   );
 }

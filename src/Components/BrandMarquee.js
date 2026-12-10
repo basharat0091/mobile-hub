@@ -100,7 +100,7 @@ export default function BrandMarquee() {
           </h2>
         </div>
         <a
-          href="#"
+          href="/mobileshop/brands"
           className="text-xs text-gray-400 hover:text-white transition flex items-center gap-1 hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]"
         >
           View All Brands →
